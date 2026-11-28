@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import { LoginForm } from './login-form';
 
 export default function LoginPage() {
@@ -10,10 +9,7 @@ export default function LoginPage() {
       </p>
       <LoginForm />
       <p className="mt-6 text-center text-sm text-muted-foreground">
-        Don&apos;t have an account?{' '}
-        <Link href="/agent/register" className="font-medium text-primary hover:underline">
-          Register
-        </Link>
+        New agents are added by Powerstove. Ask your manager for an account.
       </p>
     </div>
   );

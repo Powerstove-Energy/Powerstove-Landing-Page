@@ -1,6 +1,5 @@
 export const API_ROUTES = {
   auth: {
-    register: () => '/auth/register',
     verifyEmail: () => '/auth/verify-email',
     resendVerification: () => '/auth/resend-verification',
     login: () => '/auth/login',

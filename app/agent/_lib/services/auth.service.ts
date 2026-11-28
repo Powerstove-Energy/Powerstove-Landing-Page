@@ -6,26 +6,11 @@ import { executeBackendService } from '@/lib/api/server-service';
 import { ServiceResult } from '@/lib/api/service-result';
 import { AccountRole } from '@/lib/auth/roles';
 import { clearAuthCookies, setAuthCookies } from '@/lib/auth/session';
-import { LoginInput, RegisterInput } from '../schemas/auth.schema';
+import { LoginInput } from '../schemas/auth.schema';
 
 interface AuthTokens {
   access_token: string;
   refresh_token: string;
-}
-
-export async function registerAgent(input: RegisterInput): Promise<ServiceResult<{ message: string }>> {
-  return executeBackendService(() =>
-    backendRequest<{ message: string }>(API_ROUTES.auth.register(), {
-      method: 'POST',
-      body: {
-        full_name: input.full_name,
-        email: input.email,
-        phone_number: input.phone_number || undefined,
-        password: input.password,
-      },
-      skipAuth: true,
-    }),
-  );
 }
 
 /** Reads the role claim for routing only — the backend re-verifies the token on every call. */
