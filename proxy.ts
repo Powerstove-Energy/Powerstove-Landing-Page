@@ -18,6 +18,15 @@ const PROTECTED_PREFIXES = ['/agent/dashboard', '/agent/customers', '/agent/stoc
  * confirmed against the reference admin-dashboard app on the same Next major.
  */
 export async function proxy(request: NextRequest) {
+  // The move to the ERP (Powerstove-ERP PLAN.md P6.6). Once these are set, every
+  // agent-portal link - bookmarks, the verification and reset emails already sent -
+  // lands where agents and auditors now work. Read per request: Proxy runs on
+  // the Node.js runtime, so changing the setting and restarting is enough.
+  const moved = movedTo(request.nextUrl.pathname);
+  if (moved) {
+    return NextResponse.redirect(moved);
+  }
+
   const isProtected = PROTECTED_PREFIXES.some((prefix) => request.nextUrl.pathname.startsWith(prefix));
 
   if (!isProtected || request.cookies.has(AUTH_COOKIE.access)) {
@@ -39,6 +48,16 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+function movedTo(pathname: string): string | null {
+  const agents = process.env.AGENT_PORTAL_MOVED_TO; // e.g. https://field.powerstove.africa/login
+  const auditors = process.env.AUDITOR_PORTAL_MOVED_TO; // e.g. https://erp.powerstove.africa/login
+  if (agents && (pathname === '/agent' || pathname.startsWith('/agent/'))) return agents;
+  if (auditors && (pathname === '/auditor' || pathname.startsWith('/auditor/'))) return auditors;
+  return null;
+}
+
 export const config = {
-  matcher: ['/agent/dashboard/:path*', '/agent/customers/:path*', '/agent/stock/:path*', '/auditor/:path*'],
+  // Every agent-portal path, so the move above can catch the login, verification
+  // and reset pages too. Only PROTECTED_PREFIXES get the session handling.
+  matcher: ['/agent', '/agent/:path*', '/auditor', '/auditor/:path*'],
 };

@@ -6,18 +6,6 @@ const passwordSchema = z
   .max(72, 'Password must be at most 72 characters')
   .regex(/^(?=.*[A-Za-z])(?=.*\d).+$/, 'Password must contain at least one letter and one number');
 
-export const registerSchema = z.object({
-  full_name: z.string().min(2, 'Enter your full name').max(120),
-  email: z.string().email('Enter a valid email address'),
-  phone_number: z
-    .string()
-    .regex(/^\+?[0-9]{7,15}$/, 'Enter a valid phone number')
-    .optional()
-    .or(z.literal('')),
-  password: passwordSchema,
-});
-export type RegisterInput = z.infer<typeof registerSchema>;
-
 export const loginSchema = z.object({
   email: z.string().email('Enter a valid email address'),
   password: z.string().min(1, 'Enter your password'),
