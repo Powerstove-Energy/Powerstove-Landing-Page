@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const companyLinks = [
   { label: "About Us", href: "/about" },
-  { label: "Products", href: "/products" },
+  { label: "Products", href: "https://shop.powerstove.africa/#shop" },
   { label: "Partners & Recognition", href: "/partners" },
   { label: "Contact Us", href: "/contact-us" },
 ];
