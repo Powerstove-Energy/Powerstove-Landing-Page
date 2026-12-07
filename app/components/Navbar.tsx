@@ -14,7 +14,7 @@ type NavLink = {
 const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Products", href: "/products" },
+  { label: "Products", href: "https://shop.powerstove.africa/#shop" },
   { label: "Our Impact", href: "/our-impact" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Blog", href: "/blog" },
